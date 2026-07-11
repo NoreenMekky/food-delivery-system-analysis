@@ -24,6 +24,7 @@ A software requirements specification (SRS) for a multi-category food delivery p
   - [Customer Support](#114-customer-support)
   - [Rewards & Promo Codes](#115-rewards--promo-codes)
 - [Non-Functional Requirements](#non-functional-requirements)
+- [Place Order Process — UML Diagrams](#place-order-process--uml-diagrams)
 - [Project Status](#project-status)
 
 ---
@@ -265,6 +266,30 @@ Users can:
 
 ---
 
+## Place Order Process — UML Diagrams
+
+This section documents the **Place Order** workflow using three UML diagrams. Together they show what the customer can do (use cases), the step-by-step decision flow (flowchart), and how system components interact over time (sequence diagram).
+
+### Use Case Diagram
+
+Shows the customer-facing actions within the **Place order** system boundary: checking out, editing or canceling an order, adding a promo code, managing the delivery address, and choosing a payment method. The `<<include>>` relationship between **Add address** and **Change Address** indicates that changing an address is part of the address management flow.
+
+![Place Order Use Case Diagram](Diagrams/usecase.png)
+
+### Flowchart
+
+Maps the end-to-end order placement flow from adding items to the cart through checkout. The diagram includes validation checkpoints for delivery area coverage, promo code validity, and payment details, with error loops that return the user to the relevant step when validation fails.
+
+![Place Order Flowchart](Diagrams/flowchart.png)
+
+### Sequence Diagram
+
+Illustrates the runtime interactions between the **Customer**, **Order system**, **Inventory**, and **Payment system (third party)**. The flow covers product availability checks, address and delivery-area confirmation, payment validation, optional promo code application, stock updates after successful payment, and final order confirmation.
+
+![Place Order Sequence Diagram](Diagrams/sequence.png)
+
+---
+
 ## Project Status
 
-This repository currently contains the **requirements analysis** phase of the food delivery application. Implementation of the features described above is planned as a subsequent phase.
+This repository currently contains the **requirements analysis** and **UML modeling** phase of the food delivery application. Implementation of the features described above is planned as a subsequent phase.
